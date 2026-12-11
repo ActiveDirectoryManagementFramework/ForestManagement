@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## 1.6.89 (2026-12-11)
+
+- Fix: Set-FMContentMode - removed Parameter `-UserExcludePattern`, which is not applicable to Forest Scope
+- Fix: Set-FMContentMode - removed Parameter `-RemoveUnknownWmiFilter`, which is not applicable to Forest Scope
+- Fix: ACL - added support for ContentMode override
+- Fix: Get-FMAcl - fails to return config settings that define ACLs by object category
+
 ## 1.6.85 (2026-06-19)
 
 - New: Component AccessRule - Managed access rules across Configuration and Schema naming context
