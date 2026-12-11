@@ -58,6 +58,7 @@ $script:contentMode = [PSCustomObject]@{
 	# Note: Also update the help on Set-FMContentMode and on the website Content Mode documentation, when adding new entries here.
 	ExcludeComponents = @{
 		AccessRules = $false
+		ACLs        = $false
 	}
 }
 $script:contentSearchBases = [PSCustomObject]@{
