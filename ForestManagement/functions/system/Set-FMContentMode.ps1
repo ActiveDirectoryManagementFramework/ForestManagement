@@ -47,7 +47,7 @@
 		- AccessRules: Excluding them will test only configured paths for access control entries (ACE).
 	
 	.EXAMPLE
-		PS C:\> Set-DMContentMode -Mode 'Constrained' -Include 'OU=Administration,%DomainDN%'
+		PS C:\> Set-FMContentMode -Mode 'Constrained' -Include 'OU=Administration,%DomainDN%'
 
 		Enables Constrained mode and configures the top-level OU "Administration" as an OU under management.
 	#>
@@ -66,13 +66,6 @@
 		[string[]]
 		$Exclude,
 
-		[AllowEmptyCollection()]
-		[string[]]
-		$UserExcludePattern,
-
-		[bool]
-		$RemoveUnknownWmiFilter,
-
 		[hashtable]
 		$ExcludeComponents
 	)
@@ -81,8 +74,6 @@
 		if ($Mode) { $script:contentMode.Mode = $Mode }
 		if (Test-PSFParameterBinding -ParameterName Include) { $script:contentMode.Include = $Include }
 		if (Test-PSFParameterBinding -ParameterName Exclude) { $script:contentMode.Exclude = $Exclude }
-		if (Test-PSFParameterBinding -ParameterName UserExcludePattern) { $script:contentMode.UserExcludePattern = $UserExcludePattern }
-		if (Test-PSFParameterBinding -ParameterName RemoveUnknownWmiFilter) { $script:contentMode.RemoveUnknownWmiFilter = $RemoveUnknownWmiFilter }
 		if ($ExcludeComponents) {
 			foreach ($pair in $ExcludeComponents.GetEnumerator()) {
 				if ($script:contentMode.ExcludeComponents.Keys -notcontains $pair.Key) {
